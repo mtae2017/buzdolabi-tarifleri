@@ -46,15 +46,15 @@
                 </p>
             </div>
 
-            <!-- Top Right Cross Links -->
+            <!-- Top Right Cross Links (Fixed Full URLs) -->
             <div class="flex flex-wrap items-center justify-center gap-2">
-                <a href="https://yks-tercih-robotu.vercel.app" target="_blank" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
+                <a href="https://yks-tercih-robotu.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
                     🎓 Tercih Robotu
                 </a>
-                <a href="https://yks-net-hesaplayici.vercel.app" target="_blank" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
+                <a href="https://yks-net-hesaplayici.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
                     📈 Net Paneli
                 </a>
-                <a href="https://qr-kod-olusturucu.vercel.app" target="_blank" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
+                <a href="https://qr-kod-olusturucu.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-amber-50 hover:bg-orange-100 border border-orange-300 px-3 py-2 rounded-xl text-xs font-bold text-stone-800 transition shadow-sm">
                     ⚡ QR Kod
                 </a>
             </div>
@@ -137,10 +137,8 @@
             "🌾 Bakliyat, Tahıl & Diğer": ["Yulaf", "Makarna", "Spagetti", "Pirinç", "Un", "Bulgur", "Ekmek", "Fıstık Ezmesi", "Zeytinyağı", "Ayçiçek Yağı", "Salça", "Biber Salçası", "Bal", "Ceviz", "Fındık", "Badem", "Tahin", "Pekmez", "Lavaş", "Kuru Soğan", "Şehriye", "Galeta Unu", "Körili Sos", "Soya Sosu", "Nar Ekşisi", "Sirkeli Su", "Kabartma Tozu", "Kakao", "Tarçın", "Kimyon", "Kekik", "Pul Biber", "Karabiber", "Nane", "Yufka", "Tel Şehriye", "Arpa Şehriye"]
         };
 
-        // 300+ Comprehensive Recipe List
         const recipeDatabase = [];
 
-        // Helper to generate large dataset efficiently
         const baseRecipes = [
             { title: "Fit Menemen", type: "Kahvaltılık", time: 10, calories: "280 kcal", protein: "18g", fitness: true, ingredients: ["Yumurta", "Domates", "Biber", "Zeytinyağı"], steps: "Biber ve domatesleri zeytinyağında soteleyin. Çırpılmış yumurtaları ekleyip kısık ateşte pişirin." },
             { title: "Kaşarlı Sucuklu Omlet", type: "Kahvaltılık", time: 8, calories: "420 kcal", protein: "24g", fitness: false, ingredients: ["Yumurta", "Sucuk", "Kaşar Peyniri", "Tereyağı"], steps: "Sucukları tereyağında soteleyin, yumurtayı ekleyip üzerine rende kaşar serperek eritin." },
@@ -159,18 +157,14 @@
             { title: "Fit Yoğurtlu Tavuk Salatası", type: "Atıştırmalık", time: 15, calories: "310 kcal", protein: "38g", fitness: true, ingredients: ["Tavuk Göğsü", "Süzme Yoğurt", "Sarımsak", "Maydanoz", "Ceviz"], steps: "Haşlanmış didiklenmiş tavuğu sarımsaklı süzme yoğurt ve cevizle karıştırın." }
         ];
 
-        // Seed initial recipes
         recipeDatabase.push(...baseRecipes);
 
-        // Variations generator to hit 300+ complete Turkish recipes
         const proteinSources = ["Tavuk Göğsü", "Kıyma", "Kuşbaşı Et", "Tuna Balığı", "Sucuk", "Hellim Peyniri", "Somon", "Hindi Füme", "Lor Peyniri", "Nohut", "Yeşil Mercimek", "Yumurta"];
         const carbSources = ["Makarna", "Bulgur", "Pirinç", "Yulaf", "Patates", "Lavaş", "Ekmek", "Spagetti", "Arpa Şehriye", "Kırmızı Mercimek"];
         const vegSources = ["Mantar", "Ispanak", "Kabak", "Patlıcan", "Biber", "Domates", "Brokoli", "Karnabahar", "Bezelye", "Marul", "Roka"];
-        const sauces = ["Zeytinyağı", "Tereyağı", "Salça", "Sarımsak", "Yoğurt", "Krema", "Körili Sos", "Soya Sosu", "Limon", "Fıstık Ezmesi"];
 
         let count = recipeDatabase.length;
 
-        // Generate systematic rich recipes
         proteinSources.forEach((prot) => {
             carbSources.forEach((carb) => {
                 vegSources.slice(0, 3).forEach((veg) => {
