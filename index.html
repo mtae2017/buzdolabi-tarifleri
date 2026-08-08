@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="mX0Knj2KaZBOFZZVqyVL-4lVLQ27l4CRtPeqz-NDzmI" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Buzdolabımda Ne Var? - Pratik Yemek Tarifler & Malzeme İle Tarif Bulucu</title>
+    <meta name="title" content="Buzdolabımda Ne Var? - Malzemeye Göre Tarif Bul">
+    <meta name="description" content="Elinizdeki malzemeleri seçin, buzdolabınızdaki ürünlerle yapabileceğiniz pratik, lezzetli ve makro dostu yemek tariflerini anında keşfedin!">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Buzdolabımda Ne Var? - Pratik Yemek Tarifi Bulucu">
+    <meta property="og:description" content="Elindeki malzemeleri seç, ne pişireceğini düşünme! Pratik tarifler burada.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-51NGML3FY7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-51NGML3FY7');
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen py-6 px-4 font-sans antialiased flex flex-col justify-between">
+
+    <div class="max-w-5xl mx-auto w-full space-y-6">
+        
+        <!-- Header & Top Navigation Bar -->
+        <header class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-stone-200 pb-5">
+            <div class="text-center md:text-left space-y-1">
+                <div class="inline-flex items-center gap-2 bg-amber-100/80 border border-amber-200/60 px-3 py-1 rounded-full text-amber-800 text-xs font-semibold shadow-sm">
+                    🍳 Pratik Mutfak Asistanı
+                </div>
+                <h1 class="text-2xl md:text-4xl font-extrabold text-stone-900 tracking-tight">
+                    Buzdolabımda Ne Var?
+                </h1>
+                <p class="text-stone-500 text-xs md:text-sm">
+                    Elinizdeki malzemeleri seçin, ne pişireceğinizi hemen keşfedin!
+                </p>
+            </div>
+
+            <!-- Top Right Cross Links -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="https://yks-tercih-robotu.vercel.app" target="_blank" class="bg-white hover:bg-stone-100 border border-stone-200 px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 transition shadow-sm">
+                    🎓 Tercih Robotu
+                </a>
+                <a href="https://yks-net-hesaplayici.vercel.app" target="_blank" class="bg-white hover:bg-stone-100 border border-stone-200 px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 transition shadow-sm">
+                    📈 Net Paneli
+                </a>
+                <a href="https://qr-kod-olusturucu.vercel.app" target="_blank" class="bg-white hover:bg-stone-100 border border-stone-200 px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 transition shadow-sm">
+                    ⚡ QR Kod
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Ingredient Selection Area (5 Cols) -->
+            <div class="lg:col-span-5 bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+                    <h2 class="text-xs font-bold text-stone-500 uppercase tracking-wider">
+                        Elinizdeki Malzemeler (<span id="selected-count" class="text-amber-600">0</span>)
+                    </h2>
+                    <button onclick="clearSelection()" class="text-[11px] text-rose-600 hover:underline font-medium">Temizle</button>
+                </div>
+
+                <!-- Ingredient Chips Container -->
+                <div class="space-y-3">
+                    <p class="text-xs text-stone-500">Tıklayarak dolabınızdakileri ekleyin:</p>
+                    
+                    <div id="ingredients-pool" class="flex flex-wrap gap-1.5">
+                        <!-- Dynamic Item Buttons -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Results Area (7 Cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
+                    <h2 class="text-xs font-bold text-stone-700 uppercase tracking-wider">
+                        Yapabileceğiniz Tarifler (<span id="recipe-count" class="text-emerald-600">0</span>)
+                    </h2>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer">
+                        <input type="checkbox" id="fitness-filter" onchange="renderRecipes()" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500">
+                        💪 Yüksek Protein / Fitness
+                    </label>
+                </div>
+
+                <!-- Recipe Cards List -->
+                <div id="recipes-container" class="space-y-3">
+                    <!-- Dynamic Recipes -->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Simple Footer -->
+    <footer class="mt-12 pt-4 text-center border-t border-stone-200">
+        <p class="text-xs text-stone-500">© 2026 Akıllı Web Araçları. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        const availableIngredients = [
+            "Yumurta", "Tavuk Göğsü", "Yulaf", "Peynir", "Makarna", "Pirinç", 
+            "Yoğurt", "Patates", "Domates", "Mantar", "Soğan", "Süt", 
+            "Tuna Balığı", "Kıyma", "Zeytinyağı", "Sarımsak", "Biber", "Fıstık Ezmesi"
+        ];
+
+        const recipeDatabase = [
+            {
+                title: "Fit Menemen",
+                time: "10 Dk",
+                calories: "280 kcal",
+                protein: "18g",
+                fitness: true,
+                ingredients: ["Yumurta", "Domates", "Biber", "Zeytinyağı"],
+                steps: "Zeytinyağında biber ve domatesleri soteleyin. Üzerine kırılmış yumurtaları ekleyip karıştırarak pişirin."
+            },
+            {
+                title: "Yulaf Lapası & Fıstık Ezmesi",
+                time: "5 Dk",
+                calories: "380 kcal",
+                protein: "16g",
+                fitness: true,
+                ingredients: ["Yulaf", "Süt", "Fıstık Ezmesi"],
+                steps: "Yulaf ile sütü 3-4 dakika pişirin. Kaseye alıp üzerine fıstık ezmesi ekleyin."
+            },
+            {
+                title: "Izgara Tavuklu Pilav",
+                time: "20 Dk",
+                calories: "520 kcal",
+                protein: "42g",
+                fitness: true,
+                ingredients: ["Tavuk Göğsü", "Pirinç", "Zeytinyağı"],
+                steps: "Pirinci haşlayıp pilav yapın. Tavuk göğsünü zeytinyağı ile baharatlayıp tavada ızgara pişirin."
+            },
+            {
+                title: "Kıymalı Patates Yemeği",
+                time: "25 Dk",
+                calories: "450 kcal",
+                protein: "28g",
+                fitness: false,
+                ingredients: ["Kıyma", "Patates", "Soğan", "Domates", "Zeytinyağı"],
+                steps: "Soğan ve kıymayı kavurun. Küp doğranmış patates ve domatesi ekleyip kısık ateşte pişirin."
+            },
+            {
+                title: "Ton Balıklı Makarna",
+                time: "12 Dk",
+                calories: "490 kcal",
+                protein: "32g",
+                fitness: true,
+                ingredients: ["Makarna", "Tuna Balığı", "Zeytinyağı", "Domates"],
+                steps: "Makarnayı haşlayın. Üzerine süzülmüş ton balığı ve hafif soteleşmiş domates sosu ekleyin."
+            },
+            {
+                title: "Mantarlı Peynirli Omlet",
+                time: "8 Dk",
+                calories: "320 kcal",
+                protein: "22g",
+                fitness: true,
+                ingredients: ["Yumurta", "Mantar", "Peynir", "Zeytinyağı"],
+                steps: "Mantarları tavada soteleyin. Çırpılmış yumurta ve peyniri ekleyip omlet şeklinde pişirin."
+            }
+        ];
+
+        let selectedIngredients = [];
+
+        function renderIngredients() {
+            const container = document.getElementById('ingredients-pool');
+            container.innerHTML = availableIngredients.map(item => {
+                const isSelected = selectedIngredients.includes(item);
+                const btnClass = isSelected 
+                    ? "bg-amber-600 text-white border-amber-600 shadow-sm" 
+                    : "bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-200";
+                
+                return `
+                    <button onclick="toggleIngredient('${item}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition ${btnClass}">
+                        ${isSelected ? '✓ ' : '+ '}${item}
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('selected-count').innerText = selectedIngredients.length;
+        }
+
+        function toggleIngredient(item) {
+            if (selectedIngredients.includes(item)) {
+                selectedIngredients = selectedIngredients.filter(i => i !== item);
+            } else {
+                selectedIngredients.push(item);
+            }
+            renderIngredients();
+            renderRecipes();
+        }
+
+        function clearSelection() {
+            selectedIngredients = [];
+            renderIngredients();
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const container = document.getElementById('recipes-container');
+            const fitnessOnly = document.getElementById('fitness-filter').checked;
+
+            let filtered = recipeDatabase.filter(recipe => {
+                if (fitnessOnly && !recipe.fitness) return false;
+                if (selectedIngredients.length === 0) return true;
+                // Check if recipe shares at least 1 ingredient with selected list
+                return recipe.ingredients.some(ing => selectedIngredients.includes(ing));
+            });
+
+            document.getElementById('recipe-count').innerText = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border border-stone-200 rounded-2xl p-8 text-center text-stone-400 space-y-2">
+                        <p class="text-2xl">🍲</p>
+                        <p class="text-xs font-medium">Seçilen malzemelerle eşleşen tarif bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(recipe => {
+                const matchedCount = recipe.ingredients.filter(ing => selectedIngredients.includes(ing)).length;
+                
+                return `
+                    <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm space-y-3 hover:border-amber-300 transition">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-base font-bold text-stone-900">${recipe.title}</h3>
+                                    ${recipe.fitness ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full">💪 Fitness</span>' : ''}
+                                </div>
+                                <p class="text-xs text-stone-500 mt-0.5">⏱️ ${recipe.time} • 🔥 ${recipe.calories} • 🥩 ${recipe.protein} Protein</p>
+                            </div>
+                            ${selectedIngredients.length > 0 ? `<span class="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold px-2.5 py-1 rounded-full">${matchedCount}/${recipe.ingredients.length} Malzeme Var</span>` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap gap-1 pt-1">
+                            ${recipe.ingredients.map(ing => `
+                                <span class="text-[11px] px-2 py-0.5 rounded-lg border ${selectedIngredients.includes(ing) ? 'bg-amber-100 border-amber-300 text-amber-900 font-semibold' : 'bg-stone-50 border-stone-200 text-stone-500'}">
+                                    ${ing}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <div class="bg-stone-50 p-3 rounded-xl border border-stone-100 text-xs text-stone-600 leading-relaxed">
+                            <strong class="text-stone-800">Hazırlanışı:</strong> ${recipe.steps}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.onload = function() {
+            renderIngredients();
+            renderRecipes();
+        };
+    </script>
+</body>
+</html>
